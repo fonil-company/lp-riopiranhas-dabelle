@@ -1,0 +1,255 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-copper: var(--copper);
+  --color-caramel: var(--caramel);
+  --color-chocolate: var(--chocolate);
+  --color-cream: var(--cream);
+  --color-bronze: var(--bronze);
+  --color-deep-brown: var(--deep-brown);
+  --color-deep-brown-soft: var(--deep-brown-soft);
+  --font-display: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.16 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0 0);
+
+  --primary: oklch(0.16 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.16 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --accent: oklch(0.55 0.13 55);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 80);
+  --border: oklch(0.90 0 0);
+  --input: oklch(0.90 0 0);
+  --ring: oklch(0.16 0 0);
+
+  --gold: oklch(0.82 0.14 80);
+  --gold-soft: oklch(0.88 0.10 85);
+  --copper: oklch(0.62 0.16 50);
+  --caramel: oklch(0.55 0.13 55);
+  --chocolate: oklch(0.22 0.05 45);
+  --cream: oklch(0.96 0.03 85);
+  --bronze: oklch(0.45 0.09 55);
+  --deep-brown: #2a1710;
+  --deep-brown-soft: #3c2418;
+
+  --gradient-hero: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.98 0.01 80) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.88 0.12 85) 0%, oklch(0.78 0.14 75) 50%, oklch(0.62 0.16 50) 100%);
+  --gradient-dark: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.97 0 0) 100%);
+  --gradient-copper: linear-gradient(135deg, oklch(0.99 0.01 80) 0%, oklch(0.96 0.02 80) 100%);
+
+  --shadow-gold: 0 20px 60px -20px oklch(0.78 0.14 75 / 0.45);
+  --shadow-premium: 0 30px 80px -30px oklch(0.10 0.04 45 / 0.8);
+  --shadow-glow: 0 0 40px oklch(0.78 0.14 75 / 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-hero {
+  background: var(--gradient-hero);
+}
+
+@utility bg-gradient-gold {
+  background: var(--gradient-gold);
+}
+
+@utility bg-gradient-copper {
+  background: var(--gradient-copper);
+}
+
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+
+@utility shadow-premium {
+  box-shadow: var(--shadow-premium);
+}
+
+@utility glass-dark {
+  background: oklch(0.18 0.04 45 / 0.65);
+  backdrop-filter: blur(20px);
+  border: 1px solid oklch(0.78 0.14 75 / 0.25);
+}
+
+@utility border-gold {
+  border-color: oklch(0.78 0.14 75 / 0.5);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in-up {
+  opacity: 0;
+  animation: fade-in-up 0.75s ease-out forwards;
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in-down {
+  opacity: 0;
+  animation: fade-in-down 0.65s ease-out forwards;
+}
+
+@keyframes soft-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@utility animate-soft-float {
+  animation: soft-float 6.5s ease-in-out infinite;
+}
+
+@keyframes ambient-brown {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(22px, -18px, 0) scale(1.08);
+  }
+}
+
+@utility animate-ambient-brown {
+  animation: ambient-brown 12s ease-in-out infinite;
+}
+
+@utility animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+@utility animation-delay-700 {
+  animation-delay: 700ms;
+}
+
+@utility animation-delay-1200 {
+  animation-delay: 1200ms;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@utility animate-shimmer {
+  background: linear-gradient(90deg, transparent, oklch(0.88 0.12 85 / 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility animate-float-up {
+  animation: float-up 0.8s ease-out both;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.78 0.14 75 / 0.4); }
+  50% { box-shadow: 0 0 40px oklch(0.78 0.14 75 / 0.7); }
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
